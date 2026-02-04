@@ -1,0 +1,108 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: techscanner
+      POSTGRES_USER: scanner
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scanner"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Redis (Job Queue + Cache)
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --maxmemory 16gb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  # FastAPI Application
+  api:
+    build: .
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://scanner:${DB_PASSWORD:-changeme}@postgres:5432/techscanner
+      - REDIS_URL=redis://redis:6379/0
+      - API_KEY=${API_KEY:-dev-api-key}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data:ro
+
+  # Celery Workers
+  worker:
+    build: .
+    command: celery -A queue.celery_app worker --loglevel=info --concurrency=20
+    environment:
+      - DATABASE_URL=postgresql://scanner:${DB_PASSWORD:-changeme}@postgres:5432/techscanner
+      - REDIS_URL=redis://redis:6379/0
+      - C_FORCE_ROOT=true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data:ro
+    deploy:
+      replicas: 8  # Start with 8 worker containers for high throughput
+      resources:
+        limits:
+          cpus: '3'
+          memory: 4G
+
+  # Celery Beat (Scheduled Tasks)
+  beat:
+    build: .
+    command: celery -A queue.celery_app beat --loglevel=info
+    environment:
+      - DATABASE_URL=postgresql://scanner:${DB_PASSWORD:-changeme}@postgres:5432/techscanner
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+      - postgres
+    restart: unless-stopped
+
+  # Flower (Celery Monitoring Dashboard)
+  flower:
+    build: .
+    command: celery -A queue.celery_app flower --port=5555
+    ports:
+      - "5555:5555"
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    depends_on:
+      - redis
+      - worker
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:

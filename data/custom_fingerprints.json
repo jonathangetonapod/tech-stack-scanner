@@ -1,0 +1,493 @@
+{
+  "fingerprints": [
+    {
+      "name": "Calendly",
+      "category": "Scheduling",
+      "patterns": {
+        "html": ["calendly.com/", "assets.calendly.com"],
+        "scripts": ["assets.calendly.com/assets/external/widget.js"]
+      }
+    },
+    {
+      "name": "Drift",
+      "category": "Live Chat",
+      "patterns": {
+        "html": ["drift.com", "js.driftt.com"],
+        "scripts": ["js.driftt.com"]
+      }
+    },
+    {
+      "name": "Crisp",
+      "category": "Live Chat",
+      "patterns": {
+        "html": ["crisp.chat", "client.crisp.chat"],
+        "scripts": ["client.crisp.chat/l.js"]
+      }
+    },
+    {
+      "name": "Typeform",
+      "category": "Forms",
+      "patterns": {
+        "html": ["typeform.com", "form.typeform.com"],
+        "scripts": ["embed.typeform.com"]
+      }
+    },
+    {
+      "name": "Webflow",
+      "category": "Website Builder",
+      "patterns": {
+        "html": ["webflow.io", "webflow.com"],
+        "headers": {"x-powered-by": "Webflow"}
+      }
+    },
+    {
+      "name": "ClickFunnels",
+      "category": "Funnel Builder",
+      "patterns": {
+        "html": ["clickfunnels.com", "cf-assets"],
+        "headers": {"x-cf-powered-by": "ClickFunnels"}
+      }
+    },
+    {
+      "name": "GoHighLevel",
+      "category": "CRM/Marketing",
+      "patterns": {
+        "html": ["msgsndr.com", "gohighlevel.com", "highlevel.com"],
+        "scripts": ["widgets.leadconnectorhq.com", "msgsndr.com"]
+      }
+    },
+    {
+      "name": "ActiveCampaign",
+      "category": "Email Marketing/CRM",
+      "patterns": {
+        "html": ["activecampaign.com", "trackcmp.net"],
+        "scripts": ["trackcmp.net/visit?"]
+      }
+    },
+    {
+      "name": "Pipedrive",
+      "category": "CRM",
+      "patterns": {
+        "html": ["pipedrive.com", "leadbooster"],
+        "scripts": ["leadbooster-chat.pipedrive.com"]
+      }
+    },
+    {
+      "name": "Monday.com",
+      "category": "Project Management",
+      "patterns": {
+        "html": ["monday.com"],
+        "scripts": ["monday.com/embed"]
+      }
+    },
+    {
+      "name": "Notion",
+      "category": "Knowledge Base",
+      "patterns": {
+        "html": ["notion.so", "notion.site"],
+        "headers": {"x-notion-version": ""}
+      }
+    },
+    {
+      "name": "Airtable",
+      "category": "Database/Spreadsheet",
+      "patterns": {
+        "html": ["airtable.com/embed", "airtable.com/shr"],
+        "scripts": ["static.airtable.com"]
+      }
+    },
+    {
+      "name": "Make",
+      "category": "Automation",
+      "patterns": {
+        "html": ["hook.us1.make.com", "hook.eu1.make.com", "hook.us2.make.com", "integromat.com"]
+      }
+    },
+    {
+      "name": "Zapier",
+      "category": "Automation",
+      "patterns": {
+        "html": ["hooks.zapier.com", "zapier.com/hooks"],
+        "scripts": ["zapier.com"]
+      }
+    },
+    {
+      "name": "Loom",
+      "category": "Video",
+      "patterns": {
+        "html": ["loom.com/share", "loom.com/embed"],
+        "scripts": ["cdn.loom.com"]
+      }
+    },
+    {
+      "name": "Hotjar",
+      "category": "Analytics/Heatmaps",
+      "patterns": {
+        "html": ["hotjar.com"],
+        "scripts": ["static.hotjar.com/c/hotjar-"]
+      }
+    },
+    {
+      "name": "FullStory",
+      "category": "Analytics/Session Recording",
+      "patterns": {
+        "scripts": ["fullstory.com/s/fs.js", "edge.fullstory.com"]
+      }
+    },
+    {
+      "name": "Segment",
+      "category": "Customer Data Platform",
+      "patterns": {
+        "scripts": ["cdn.segment.com/analytics.js"]
+      }
+    },
+    {
+      "name": "Clearbit",
+      "category": "Data Enrichment",
+      "patterns": {
+        "scripts": ["tag.clearbitscripts.com", "reveal.clearbit.com"]
+      }
+    },
+    {
+      "name": "Freshworks",
+      "category": "Support/CRM",
+      "patterns": {
+        "html": ["freshworks.com", "freshdesk.com", "freshchat.com"],
+        "scripts": ["wchat.freshchat.com", "s3.amazonaws.com/assets.freshdesk.com"]
+      }
+    },
+    {
+      "name": "Intercom",
+      "category": "Customer Support",
+      "patterns": {
+        "html": ["intercom.io", "intercom.com"],
+        "scripts": ["widget.intercom.io", "js.intercomcdn.com"]
+      }
+    },
+    {
+      "name": "Zendesk",
+      "category": "Customer Support",
+      "patterns": {
+        "html": ["zendesk.com", "zdassets.com"],
+        "scripts": ["static.zdassets.com/ekr/snippet.js"]
+      }
+    },
+    {
+      "name": "HubSpot",
+      "category": "CRM/Marketing",
+      "patterns": {
+        "html": ["hubspot.com", "hs-scripts.com", "hsforms.net"],
+        "scripts": ["js.hs-scripts.com", "js.hsforms.net"]
+      }
+    },
+    {
+      "name": "Salesforce",
+      "category": "CRM",
+      "patterns": {
+        "html": ["salesforce.com", "force.com"],
+        "scripts": ["service.force.com"]
+      }
+    },
+    {
+      "name": "Stripe",
+      "category": "Payment Processing",
+      "patterns": {
+        "html": ["stripe.com"],
+        "scripts": ["js.stripe.com/v3/"]
+      }
+    },
+    {
+      "name": "PayPal",
+      "category": "Payment Processing",
+      "patterns": {
+        "html": ["paypal.com", "paypalobjects.com"],
+        "scripts": ["paypalobjects.com"]
+      }
+    },
+    {
+      "name": "Mailchimp",
+      "category": "Email Marketing",
+      "patterns": {
+        "html": ["mailchimp.com", "list-manage.com"],
+        "scripts": ["chimpstatic.com"]
+      }
+    },
+    {
+      "name": "Klaviyo",
+      "category": "Email Marketing",
+      "patterns": {
+        "html": ["klaviyo.com"],
+        "scripts": ["static.klaviyo.com"]
+      }
+    },
+    {
+      "name": "ConvertKit",
+      "category": "Email Marketing",
+      "patterns": {
+        "html": ["convertkit.com"],
+        "scripts": ["convertkit.com/"]
+      }
+    },
+    {
+      "name": "Beamer",
+      "category": "Product Updates",
+      "patterns": {
+        "scripts": ["app.getbeamer.com/js/beamer-embed.js"]
+      }
+    },
+    {
+      "name": "Pendo",
+      "category": "Product Analytics",
+      "patterns": {
+        "scripts": ["cdn.pendo.io", "pendo.io"]
+      }
+    },
+    {
+      "name": "Mixpanel",
+      "category": "Product Analytics",
+      "patterns": {
+        "scripts": ["cdn.mxpnl.com/libs/mixpanel"]
+      }
+    },
+    {
+      "name": "Amplitude",
+      "category": "Product Analytics",
+      "patterns": {
+        "scripts": ["cdn.amplitude.com"]
+      }
+    },
+    {
+      "name": "Chameleon",
+      "category": "User Onboarding",
+      "patterns": {
+        "scripts": ["fast.chameleon.io"]
+      }
+    },
+    {
+      "name": "Appcues",
+      "category": "User Onboarding",
+      "patterns": {
+        "scripts": ["fast.appcues.com"]
+      }
+    },
+    {
+      "name": "UserGuiding",
+      "category": "User Onboarding",
+      "patterns": {
+        "scripts": ["userguiding.com"]
+      }
+    },
+    {
+      "name": "Figma",
+      "category": "Design",
+      "patterns": {
+        "html": ["figma.com/embed", "figma.com/file"]
+      }
+    },
+    {
+      "name": "Miro",
+      "category": "Collaboration",
+      "patterns": {
+        "html": ["miro.com/app/embed"]
+      }
+    },
+    {
+      "name": "Asana",
+      "category": "Project Management",
+      "patterns": {
+        "html": ["asana.com"]
+      }
+    },
+    {
+      "name": "Trello",
+      "category": "Project Management",
+      "patterns": {
+        "html": ["trello.com"]
+      }
+    },
+    {
+      "name": "ClickUp",
+      "category": "Project Management",
+      "patterns": {
+        "html": ["clickup.com"]
+      }
+    },
+    {
+      "name": "Linear",
+      "category": "Project Management",
+      "patterns": {
+        "html": ["linear.app"]
+      }
+    },
+    {
+      "name": "Jira",
+      "category": "Project Management",
+      "patterns": {
+        "html": ["atlassian.net", "jira.com"]
+      }
+    },
+    {
+      "name": "Confluence",
+      "category": "Documentation",
+      "patterns": {
+        "html": ["atlassian.net/wiki", "confluence.com"]
+      }
+    },
+    {
+      "name": "GitBook",
+      "category": "Documentation",
+      "patterns": {
+        "html": ["gitbook.io", "gitbook.com"]
+      }
+    },
+    {
+      "name": "ReadMe",
+      "category": "Documentation",
+      "patterns": {
+        "html": ["readme.io"]
+      }
+    },
+    {
+      "name": "Docusaurus",
+      "category": "Documentation",
+      "patterns": {
+        "html": ["docusaurus.io"]
+      }
+    },
+    {
+      "name": "Vimeo",
+      "category": "Video Hosting",
+      "patterns": {
+        "html": ["vimeo.com/video", "player.vimeo.com"]
+      }
+    },
+    {
+      "name": "Wistia",
+      "category": "Video Hosting",
+      "patterns": {
+        "html": ["wistia.com", "fast.wistia.com"],
+        "scripts": ["fast.wistia.com"]
+      }
+    },
+    {
+      "name": "Vidyard",
+      "category": "Video Hosting",
+      "patterns": {
+        "html": ["vidyard.com"],
+        "scripts": ["play.vidyard.com"]
+      }
+    },
+    {
+      "name": "Chargebee",
+      "category": "Billing",
+      "patterns": {
+        "scripts": ["js.chargebee.com"]
+      }
+    },
+    {
+      "name": "Chargify",
+      "category": "Billing",
+      "patterns": {
+        "html": ["chargify.com"]
+      }
+    },
+    {
+      "name": "Recurly",
+      "category": "Billing",
+      "patterns": {
+        "scripts": ["js.recurly.com"]
+      }
+    },
+    {
+      "name": "ProfitWell",
+      "category": "Revenue Analytics",
+      "patterns": {
+        "scripts": ["public.profitwell.com"]
+      }
+    },
+    {
+      "name": "ChartMogul",
+      "category": "Revenue Analytics",
+      "patterns": {
+        "scripts": ["chartmogul.com"]
+      }
+    },
+    {
+      "name": "Baremetrics",
+      "category": "Revenue Analytics",
+      "patterns": {
+        "scripts": ["baremetrics.com"]
+      }
+    },
+    {
+      "name": "Gong",
+      "category": "Revenue Intelligence",
+      "patterns": {
+        "html": ["gong.io"]
+      }
+    },
+    {
+      "name": "Chorus.ai",
+      "category": "Revenue Intelligence",
+      "patterns": {
+        "html": ["chorus.ai"]
+      }
+    },
+    {
+      "name": "Outreach",
+      "category": "Sales Engagement",
+      "patterns": {
+        "html": ["outreach.io"]
+      }
+    },
+    {
+      "name": "SalesLoft",
+      "category": "Sales Engagement",
+      "patterns": {
+        "html": ["salesloft.com"]
+      }
+    },
+    {
+      "name": "Apollo.io",
+      "category": "Sales Intelligence",
+      "patterns": {
+        "html": ["apollo.io"]
+      }
+    },
+    {
+      "name": "ZoomInfo",
+      "category": "Sales Intelligence",
+      "patterns": {
+        "html": ["zoominfo.com"]
+      }
+    },
+    {
+      "name": "Lemlist",
+      "category": "Email Outreach",
+      "patterns": {
+        "html": ["lemlist.com"]
+      }
+    },
+    {
+      "name": "Reply.io",
+      "category": "Email Outreach",
+      "patterns": {
+        "html": ["reply.io"]
+      }
+    },
+    {
+      "name": "Smartlead",
+      "category": "Email Outreach",
+      "patterns": {
+        "html": ["smartlead.ai"]
+      }
+    },
+    {
+      "name": "Instantly.ai",
+      "category": "Email Outreach",
+      "patterns": {
+        "html": ["instantly.ai"]
+      }
+    }
+  ]
+}
